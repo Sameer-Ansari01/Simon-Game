@@ -6,15 +6,31 @@ let btns = ["yellow", "red", "purple", "green"];
 let started = false;
 let level = 0;
 
-let h2 = document.querySelector("h2");
+let h2 = document.querySelector("#level-title");
+let startBtn = document.querySelector("#startBtn");
 
-document.addEventListener("keypress", function () {
-    if (started == false) {
-        console.log("game is  started")
+//Common start function
+function startGame() {
+    if (!started) {
         started = true;
+        startBtn.style.display = "none";
 
-        levelUp();
+        h2.innerText = "Get Ready!";
+
+        setTimeout(function () {
+            levelUp();
+        }, 1000);
     }
+}
+
+//Laptop keyboard support
+document.addEventListener("keydown", function () {
+    startGame();
+});
+
+//Mobile button support 
+startBtn.addEventListener("click", function () {
+    startGame();
 });
 
 function gameFlash(btn) {
@@ -52,13 +68,12 @@ function checkAns(idx) {
             setTimeout(levelUp, 1000);
         }
     } else {
-        // h2.innerHTML = `Game Over! Your score was <b>${level} </b> <br> Press any ket start.`;
         if (level > highScore) {
             highScore = level;
             localStorage.setItem("highScore", highScore);
         }
         h2.innerHTML = `Game Over! Your score was <b> ${level}</b> <br>
-         Press any ket start. <br> Your High Score <b>${highScore}`;
+         Your High Score <b>${highScore}`;
         document.querySelector("body").style.backgroundColor = "red";
         setTimeout(function () {
             document.querySelector("body").style.backgroundColor = "white";
@@ -68,6 +83,7 @@ function checkAns(idx) {
 }
 
 function btnPress() {
+    if (!started) return;
     let btn = this;
     userFlash(btn);
 
@@ -86,6 +102,10 @@ function reset() {
     gameSeq = [];
     userSeq = [];
     level = 0;
+
+    // h2.innerText = "Game Over! Press Start to Play Again";
+    startBtn.innerText = "Restart Game";
+    startBtn.style.display = "inline-block";
 }
 
 let howToPlay = document.querySelector("#howToPlay");
